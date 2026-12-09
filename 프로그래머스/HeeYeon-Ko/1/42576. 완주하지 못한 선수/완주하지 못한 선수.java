@@ -1,21 +1,21 @@
 import java.util.*;
-
 class Solution {
     public String solution(String[] participant, String[] completion) {
-        HashMap<String, Integer> map = new HashMap<>();
-        
-        for(String s : participant){
-            map.put(s, map.getOrDefault(s, 0) + 1);
-        }
-        
-        for(String s : completion){
-            map.put(s, map.get(s) - 1);
-        }
-        
         String answer = "";
-        for(String key : map.keySet()){
-            if(map.get(key) != 0){
-                answer = key;
+        
+        HashMap<String, Integer> hashmap = new HashMap<>();
+        
+        for(String name : participant){
+            hashmap.put(name, hashmap.getOrDefault(name, 0) + 1);
+        }
+        
+        for(String com : completion){
+            hashmap.put(com, hashmap.get(com) - 1);
+        }
+        
+        for(String str : hashmap.keySet()){
+            if(hashmap.get(str) != 0){
+                answer = str;
             }
         }
         
